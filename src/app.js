@@ -12,6 +12,7 @@ import { apiLimiter } from "./middlewares/rateLimiter.js";
 import errorHandler from "./middlewares/error.middleware.js"
 
 const App = express();
+App.set("trust proxy", 1); // required behind Vercel's proxy (rate limiter, secure cookies)
 App.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } })); // security
 
 App.use(

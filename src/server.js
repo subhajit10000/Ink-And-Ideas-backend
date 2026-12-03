@@ -1,6 +1,3 @@
-import dns from 'dns';
-dns.setServers(['1.1.1.1', '8.8.8.8']);
-
 import App from "./app.js";
 import env from "./config/env.js";
 import logger from "./utils/logger.js";

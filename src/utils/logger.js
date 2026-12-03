@@ -13,7 +13,11 @@ const MAX_FILE_SIZE = 1024 * 1024; // 1 MB
 
 const LOG_DIRECTORY = path.join(process.cwd(), "logs");
 
-if (!fs.existsSync(LOG_DIRECTORY)) {
+// Vercel's filesystem is read-only, so file logging is disabled there
+// (console output shows up in Vercel's function logs instead).
+const FILE_LOGGING = !process.env.VERCEL;
+
+if (FILE_LOGGING && !fs.existsSync(LOG_DIRECTORY)) {
     fs.mkdirSync(LOG_DIRECTORY, { recursive: true });
 }
 
@@ -49,6 +53,7 @@ const getCurrentLogFile = () => {
 };
 
 const writeToFile = (data) => {
+    if (!FILE_LOGGING) return;
     const logFile = getCurrentLogFile();
 
     fs.appendFileSync(logFile, data + "\n", "utf8");
